@@ -1,5 +1,8 @@
 -- ~/.config/nvim/init.lua
 
+-- disable mouse
+vim.opt.mouse = ""
+
 -- bootstrap lazy.nvim plugin manager
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
