@@ -131,6 +131,17 @@ pys() {
   python3 -m http.server 8000
 }
 
+# Mark a directory as cache/non-essential so Borg, tar, restic, fd, and rg skip it.
+# Uses the Cache Directory Tagging Specification (https://bford.info/cachedir/).
+# Usage: nobackup [directory]  (defaults to current directory)
+nobackup() {
+  local target="${1:-.}/CACHEDIR.TAG"
+  printf 'Signature: 8a477f597d28d172789f06886806bc55\n' > "$target"
+  printf '# This file is a cache directory tag created by nobackup().\n' >> "$target"
+  printf '# For information about cache directory tags, see:\n' >> "$target"
+  printf '#\thttp://www.brynosaurus.com/cachedir/\n' >> "$target"
+}
+
 # Authentication and source-control shortcuts.
 alias ldapsearch="ldapsearch -x"
 alias ssh-key-github='curl https://github.com/KarolKozlowski.keys'
