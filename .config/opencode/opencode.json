@@ -32,7 +32,7 @@
       },
       "models": {
         "qwen3.6-35b-a3b": {
-          "name": "Qwen3.6 35B-A3B (EdgeXpert GB10)",
+          "name": "NVIDIA Qwen3.6 35B-A3B NVFP4 (EdgeXpert GB10)",
           "limit": {
             "context": 65536,
             "output": 8192
