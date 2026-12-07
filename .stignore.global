@@ -91,3 +91,6 @@
 # Optional R library. It is reinstallable but may be expensive to restore.
 # Keep ordinary ignore unless automatic deletion is explicitly desired.
 /.local/lib/R/site-library/**
+
+# Hermes agent config files
+(?d)/.hermes
