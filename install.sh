@@ -4,6 +4,17 @@
 # by Karol Kozlowski
 # https://github.com/KarolKozlowski
 
+use_force=false
+if [[ "${1:-}" == "--force" ]]; then
+  use_force=true
+  shift
+fi
+
+if [[ $# -gt 0 ]]; then
+  echo "Usage: $0 [--force]" >&2
+  exit 2
+fi
+
 # List of managed config files
 CONFIGS=()
 CONFIGS+=(.stignore .stignore.global)
