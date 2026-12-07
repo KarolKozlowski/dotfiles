@@ -48,18 +48,28 @@ DIRS+=(.gnupg)
 
 # function for linking config files
 link() {
-  # takes 2 paremeters:
-  source=$1
-  destination=$2
+  # takes 2 parameters:
+  local source=$1
+  local destination=$2
+  local current_source
+  local relative_source
+
+  relative_source=$(realpath --relative-to="$(dirname "${destination}")" "${source}")
 
   if [[ -L ${destination} ]]; then
     if [ "$use_force" == "true" ]; then
       echo "${destination} link already exists, force update"
       rm "${destination}"
-      ln -s "${source}" "${destination}"
-      echo "linked ${source} to ${destination}"
+      ln -s "${relative_source}" "${destination}"
+      echo "linked ${relative_source} to ${destination}"
     else
-      echo "${destination} link already exists"
+      current_source=$(readlink "${destination}")
+      if [[ "${current_source}" == "${relative_source}" ]]; then
+        echo "${destination} link is correct"
+      else
+        echo "${destination} link is incorrect"
+        echo "  ${current_source} -> ${relative_source}"
+      fi
     fi
   elif [[ -e ${destination} ]]; then
     echo "WARN: ${destination} already exists but is not a link (inspect manually)"
@@ -67,8 +77,8 @@ link() {
     # inspection diff/inspection would be too cumbersome
   else
     if [[ -e ${source} ]]; then
-      ln -s "${source}" "${destination}"
-      echo "linked ${source} to ${destination}"
+      ln -s "${relative_source}" "${destination}"
+      echo "linked ${relative_source} to ${destination}"
     else
       echo "ERROR: ${source} does not exist"
     fi
