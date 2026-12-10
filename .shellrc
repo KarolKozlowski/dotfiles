@@ -163,6 +163,8 @@ if [ -n "$SSH_PWD" ]; then
    unset SSH_PWD
 fi
 
+alias hermes='docker-nas exec -it hermes-karol hermes --tui'
+
 # Connect to the host SSH agent when the bridge is available.
 [ -e ~/wa/shellpers/agent-bridge.sh ] && source ~/wa/shellpers/agent-bridge.sh
 
