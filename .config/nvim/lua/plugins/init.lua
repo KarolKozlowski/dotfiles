@@ -12,6 +12,9 @@ return {
     config = function(_, opts)
       require("dracula").setup(opts)
       vim.cmd.colorscheme("dracula")
+
+      -- Match CursorLine background to your tmux background color
+      vim.api.nvim_set_hl(0, "CursorLine", { bg = "#1E1E1E" })
     end,
   },
 
