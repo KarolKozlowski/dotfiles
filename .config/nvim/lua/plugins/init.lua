@@ -20,6 +20,31 @@ return {
     opts = {},
   },
 
+  {
+    "nvim-treesitter/nvim-treesitter",
+    branch = "master",
+    build = ":TSUpdate",
+    lazy = false,
+    config = function()
+      require("nvim-treesitter.configs").setup({
+        ensure_installed = {
+          "bash",
+          "c",
+          "lua",
+          "markdown",
+          "markdown_inline",
+          "python",
+          "vim",
+          "vimdoc",
+          "yaml",
+        },
+        auto_install = true,
+        highlight = { enable = true },
+        indent = { enable = true },
+      })
+    end,
+  },
+
   -- replaces syntastic; configure linters/formatters per filetype as needed
   {
     "mfussenegger/nvim-lint",
