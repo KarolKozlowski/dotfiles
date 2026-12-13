@@ -84,7 +84,14 @@ export ZSH="$HOME/.oh-my-zsh"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git python-fix docker virtualenv autoenv)
+
+plugins=()
+# core plugins
+plugins+=(autoenv docker git python-fix virtualenv)
+# aliases, helpers, and other utility plugins
+plugins+=(aliases cp debian encode64 extract tmux)
+# development and infrastructure plugins
+plugins+=(golang kubectl terraform)
 
 source $ZSH/oh-my-zsh.sh
 
