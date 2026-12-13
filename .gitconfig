@@ -13,6 +13,7 @@
     br    = branch -a
     p     = pull -r -p
     l     = log --oneline
+    ame   = commit --amend --no-edit
     glog  = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'
     in    = !git init && git mail
     gh    = !git config user.email '1903092+KarolKozlowski@users.noreply.github.com'
