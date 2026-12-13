@@ -92,6 +92,7 @@ plugins+=(autoenv docker git python-fix virtualenv)
 plugins+=(aliases cp debian encode64 extract tmux)
 # development and infrastructure plugins
 plugins+=(golang kubectl terraform)
+plugins+=(zsh-vi-mode)
 
 source $ZSH/oh-my-zsh.sh
 

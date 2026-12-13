@@ -34,3 +34,6 @@
 [submodule ".tmux/plugins/tpm"]
 	path = .tmux/plugins/tpm
 	url = https://github.com/tmuxpack/tpack.git
+[submodule "oh-my-zsh-plugins/zsh-vi-mode"]
+	path = oh-my-zsh-plugins/zsh-vi-mode
+	url = https://github.com/jeffreytse/zsh-vi-mode
