@@ -28,6 +28,7 @@ return {
     branch = "master",
     build = ":TSUpdate",
     lazy = false,
+    cond = vim.fn.has("nvim-0.9") == 1,
     config = function()
       require("nvim-treesitter.configs").setup({
         ensure_installed = {
